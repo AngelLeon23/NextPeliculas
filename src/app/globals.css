@@ -1,9 +1,110 @@
 @import "tailwindcss";
 
+/* Estilos base */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: #ffffff;
+  background-color: #1a1a1a;
 }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #1a1a1a;
+}
+
+h1 {
+  font-size: 2.5em;
+  text-align: center;
+  margin: 20px 0;
+  color: #e50914;
+}
+
+h3 {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+p {
+  color: #cccccc;
+  margin-bottom: 15px;
+}
+
+/* Botones */
+button {
+  background-color: #e50914;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #c40812;
+}
+
+/* Contenedor principal */
+.mainContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Grid del catálogo */
+
+
+/* Tarjeta de película */
+.containerProducto {
+  background-color: #2a2a2a;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Contenedor de imagen */
+.containerImg {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+}
+
+.containerImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Información de la tarjeta */
+.cardInfo {
+  padding: 20px;
+  color: #ffffff;
+}
+
+.cardInfo.rojo {
+  background-color: red; /* se activa si rating < 3 */
+}
+/*mdkjsbdj*/
+
+
+
+
+
+
+
+
+
+
 
 @theme inline {
   --color-background: var(--background);
@@ -19,8 +120,23 @@
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+
+

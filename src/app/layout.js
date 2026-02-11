@@ -1,5 +1,8 @@
 import Link from "next/link";
 import "./globals.css";
+import "./componentes/searchBar.js"
+import SearchBar from "./componentes/searchBar.js";
+
 
 export const metadata = {
   title: "Mi App",
@@ -10,7 +13,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className="bg-[#1a1a1a] text-white min-h-screen">
-        
+
         <nav className="flex items-center justify-center gap-8 py-4 bg-black shadow-md shadow-black/40">
           <Link
             href="/inicio"
@@ -25,6 +28,7 @@ export default function RootLayout({ children }) {
           >
             Películas
           </Link>
+              <SearchBar />
         </nav>
 
         <main className="max-w-[1200px] mx-auto p-5">

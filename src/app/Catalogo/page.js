@@ -1,35 +1,43 @@
+// app/Catalogo/page.jsx   (o .js)
 "use client"
 
-import Producto from "../componentes/productos";
-import { useState, useEffect } from "react";
+import Producto from "../componentes/productos"
+import { useState, useEffect } from "react"
+import { useSearchParams } from "next/navigation"   // ← clave
 
-function App() {
+function Catalogo() {
 
-  const [rentas, setRentas] = useState(0);
+  const searchParams = useSearchParams()
+  const busqueda = searchParams.get("q")?.toLowerCase() || ""
 
-useEffect(() => {
-    const compras = localStorage.getItem("carrito");
-    if (compras) {
-    setRentas(parseInt(compras));
-    }
-  }, []);
-
+  const [rentas, setRentas] = useState(0)
 
   useEffect(() => {
-    localStorage.setItem("carrito", rentas);
-  }, [rentas]);
+    const compras = localStorage.getItem("carrito")
+    if (compras) setRentas(parseInt(compras, 10) || 0)
+  }, [])
+
+  useEffect(() => {
+    localStorage.setItem("carrito", rentas.toString())
+  }, [rentas])
 
   const catalogo = [
     { id: 1, nombre: "Los juegos del hambre", categoria: "Ciencia ficción", rating: 2, imagen: "/HG.jpg" },
     { id: 2, nombre: "Harry Potter", categoria: "Fantasía", rating: 4, imagen: "/HP.jpg" },
     { id: 3, nombre: "La familia del futuro", categoria: "Animada", rating: 5, imagen: "/LFDF.jpg" },
-  ];
+  ]
+
+  // Filtramos según lo que venga en ?q=
+  const pelisFiltradas = catalogo.filter(peli =>
+    peli.nombre.toLowerCase().includes(busqueda) ||
+    peli.categoria.toLowerCase().includes(busqueda)
+  )
 
   const Rentadas = () => {
-    setRentas(prev => prev + 1);
-  };
+    setRentas(prev => prev + 1)
+  }
 
-return (
+  return (
     <main className="max-w-[1200px] mx-auto p-5 bg-[#1a1a1a] text-white min-h-screen">
       <h1 className="text-[2.5em] text-center my-5 text-[#e50914] font-bold">
         NETFLIX 2
@@ -39,8 +47,15 @@ return (
         Películas rentadas: <span className="font-bold">{rentas}</span>
       </h2>
 
-      <div className="grid justify-center gap-6 mt-8 [grid-template-columns:repeat(auto-fit,minmax(280px,280px))]">
-        {catalogo.map(pr => (
+      {busqueda && (
+        <p className="text-center mb-6">
+          Resultados para: <span className="font-semibold">"{busqueda}"</span>
+          ({pelisFiltradas.length} encontradas)
+        </p>
+      )}
+
+      <div className="grid justify-center gap-6 mt-8 [grid-template-columns:repeat(auto-fit,minmax(280px,1fr))]">
+        {pelisFiltradas.map(pr => (
           <Producto
             key={pr.id}
             nombre={pr.nombre}
@@ -51,9 +66,14 @@ return (
           />
         ))}
       </div>
+
+      {pelisFiltradas.length === 0 && busqueda && (
+        <p className="text-center text-xl mt-10 text-gray-400">
+          No encontramos películas con "{busqueda}"
+        </p>
+      )}
     </main>
-  );
+  )
 }
 
-
-export default App;
+export default Catalogo

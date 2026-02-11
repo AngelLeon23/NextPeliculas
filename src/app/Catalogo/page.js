@@ -1,12 +1,10 @@
-// app/Catalogo/page.jsx   (o .js)
 "use client"
 
 import Producto from "../componentes/productos"
-import { useState, useEffect } from "react"
-import { useSearchParams } from "next/navigation"   // ← clave
+import { useState, useEffect, Suspense } from "react"
+import { useSearchParams } from "next/navigation"
 
-function Catalogo() {
-
+function CatalogoContent() {
   const searchParams = useSearchParams()
   const busqueda = searchParams.get("q")?.toLowerCase() || ""
 
@@ -27,7 +25,6 @@ function Catalogo() {
     { id: 3, nombre: "La familia del futuro", categoria: "Animada", rating: 5, imagen: "/LFDF.jpg" },
   ]
 
-  // Filtramos según lo que venga en ?q=
   const pelisFiltradas = catalogo.filter(peli =>
     peli.nombre.toLowerCase().includes(busqueda) ||
     peli.categoria.toLowerCase().includes(busqueda)
@@ -76,4 +73,14 @@ function Catalogo() {
   )
 }
 
-export default Catalogo
+export default function Catalogo() {
+  return (
+    <Suspense fallback={
+      <div className="max-w-[1200px] mx-auto p-5 bg-[#1a1a1a] text-white min-h-screen flex items-center justify-center">
+        <p className="text-xl">Cargando...</p>
+      </div>
+    }>
+      <CatalogoContent />
+    </Suspense>
+  )
+}
